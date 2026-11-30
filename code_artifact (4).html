@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ألبومي — معرض الصور الاحترافي</title>
+  <style>
+    /* ==========================================================================
+       1. المتغيرات اللونية والسمات (الوضع النهاري والليلي)
+       ========================================================================== */
+    :root {
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-subtle: #eef2f6;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --success: #10b981;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #131c31;
+      --bg-surface-hover: #19243e;
+      --bg-subtle: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #24324d;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --danger: #f87171;
+      --danger-hover: #ef4444;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       2. إعادة الضبط والأساسيات
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* شريط تمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       3. الشريط العلوي (Header)
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--text-muted);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+    .btn-icon:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 600;
+    }
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    /* ==========================================================================
+       4. الهيكل الرئيسي (الشريط الجانبي + منطقة العرض)
+       ========================================================================== */
+    .app-layout {
+      display: flex;
+      flex: 1;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* القائمة الجانبية للألبومات */
+    .sidebar {
+      width: 270px;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .sidebar-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .album-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .album-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      gap: 8px;
+    }
+
+    .album-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .album-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .album-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .album-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .album-badge {
+      font-size: 0.76rem;
+      background: var(--bg-app);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .album-item.active .album-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .album-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .album-item:hover .album-actions,
+    .album-item.active .album-actions {
+      opacity: 1;
+    }
+
+    .album-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      padding: 0;
+    }
+    .album-mini-btn:hover {
+      background: var(--bg-surface);
+      color: var(--primary);
+    }
+    .album-mini-btn.delete:hover {
+      color: var(--danger);
+    }
+
+    /* إحصائيات التخزين أسفل القائمة */
+    .storage-card {
+      margin-top: auto;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .storage-card strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* منطقة المحتوى الرئيسية */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* شريط الأدوات (البحث والفرز وعنوان الألبوم) */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .view-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      max-width: 320px;
+      flex: 1;
+    }
+
+    .search-box svg {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 38px 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-app);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .sort-select {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-app);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .sort-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* منطقة السحب والإفلات السريعة */
+    .drop-banner {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .drop-banner:hover,
+    .drop-banner.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .drop-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .drop-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drop-banner h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .drop-banner p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. شبكة عرض الصور (Photo Grid)
+       ========================================================================== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      animation: cardFadeIn 0.35s ease backwards;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card:hover .photo-thumb-wrap img {
+      transform: scale(1.06);
+    }
+
+    .photo-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px;
+      color: #fff;
+    }
+
+    .photo-thumb-wrap:hover .photo-hover-overlay {
+      opacity: 1;
+    }
+
+    .album-chip {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      max-width: 70%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-card-body {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .photo-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .photo-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .photo-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .photo-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .card-action-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card-action-btn.delete:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* حالة الفراغ (Empty State) */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 60px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .empty-illustration {
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      max-width: 420px;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. عارض الصور المكبر (Fullscreen Lightbox Viewer)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 12, 24, 0.96);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-header {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+      z-index: 10;
+    }
+
+    .lightbox-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lightbox-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.05);
+    }
+
+    .lb-btn.close-btn:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .zoom-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0 10px;
+      color: #cbd5e1;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .lightbox-image {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      cursor: grab;
+    }
+
+    .lightbox-image.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .lb-nav-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .lb-nav-btn.prev {
+      right: 20px;
+    }
+
+    .lb-nav-btn.next {
+      left: 20px;
+    }
+
+    .lightbox-footer {
+      padding: 12px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+    }
+
+    /* ==========================================================================
+       7. النوافذ المنبثقة (Modals) والإشعارات (Toasts)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-app);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* إشعارات منبثقة أنيقة */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.3s ease forwards;
+      pointer-events: auto;
+    }
+
+    .toast.success { border-right-color: var(--success); }
+    .toast.error { border-right-color: var(--danger); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       8. التجاوب مع الهواتف والأجهزة اللوحية (Responsive)
+       ========================================================================== */
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 45;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        transform: translateX(100%);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-overlay.open {
+        display: block;
+      }
+
+      .app-header {
+        padding: 12px 16px;
+      }
+
+      .main-content {
+        padding: 16px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .lb-nav-btn {
+        width: 40px;
+        height: 40px;
+      }
+      .lb-nav-btn.prev { right: 10px; }
+      .lb-nav-btn.next { left: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-text span { display: none; }
+      .btn-primary span.btn-label { display: none; }
+      .drop-banner { flex-direction: column; align-items: flex-start; }
+      .filter-controls { width: 100%; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- مدخل الملفات المخفي لرفع الصور -->
+  <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden />
+
+  <!-- ========================================================================
+       الشريط العلوي للتطبيق
+       ======================================================================== -->
+  <header class="app-header">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الألبومات">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- شعار البرنامج المدمج -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ألبومي</h1>
+          <span>معرض الصور الاحترافي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-secondary" id="newAlbumTopBtn" title="إنشاء ألبوم جديد">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          <line x1="12" y1="11" x2="12" y2="17"></line>
+          <line x1="9" y1="14" x2="15" y2="14"></line>
+        </svg>
+        <span>ألبوم جديد</span>
+      </button>
+
+      <button class="btn-primary" id="uploadTopBtn" title="رفع صور من الجهاز">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span class="btn-label">إضافة صور</span>
+      </button>
+
+      <button class="btn-icon" id="themeToggleBtn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">
+        <!-- أيقونة القمر/الشمس يتم تحديثها برمجياً -->
+      </button>
+    </div>
+  </header>
+
+  <!-- طبقة التعتيم للقائمة الجانبية في الهواتف -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ========================================================================
+       الهيكل الرئيسي (القائمة الجانبية + المعرض)
+       ======================================================================== -->
+  <div class="app-layout">
+    <!-- القائمة الجانبية للألبومات -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-section-header">
+          <span class="sidebar-title">التصفح</span>
+        </div>
+        <ul class="album-list">
+          <li class="album-item active" data-album-id="all" id="allPhotosItem">
+            <div class="album-item-info">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span class="album-name-text">جميع الصور</span>
+            </div>
+            <span class="album-badge" id="totalPhotosBadge">0</span>
+          </li>
+        </ul>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto;">
+        <div class="sidebar-section-header">
+          <span class="sidebar-title">ألبوماتي</span>
+          <button class="album-mini-btn" id="sidebarAddAlbumBtn" title="إضافة ألبوم جديد">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="album-list" id="customAlbumsList">
+          <!-- يتم تعبئة الألبومات ديناميكياً -->
+        </ul>
+      </div>
+
+      <div class="storage-card">
+        <strong>التخزين المحلي الآمن (IndexedDB)</strong>
+        <span id="storageStatsText">جاري حساب المساحة...</span>
+      </div>
+    </aside>
+
+    <!-- منطقة العرض الرئيسية -->
+    <main class="main-content">
+      <!-- شريط الأدوات: اسم الألبوم، البحث، الترتيب -->
+      <section class="toolbar">
+        <div class="view-heading">
+          <h2 id="currentViewTitle">جميع الصور</h2>
+          <span class="count-pill" id="filteredCountBadge">0 صورة</span>
+        </div>
+
+        <div class="filter-controls">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="ابحث باسم الصورة..." />
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="ترتيب الصور">
+            <option value="newest">الأحدث إضافةً</option>
+            <option value="oldest">الأقدم إضافةً</option>
+            <option value="name-asc">الاسم (أ - ي)</option>
+            <option value="name-desc">الاسم (ي - أ)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- منطقة السحب والإفلات السريعة لرفع الصور -->
+      <div class="drop-banner" id="dropZone" role="button" tabindex="0">
+        <div class="drop-banner-text">
+          <div class="drop-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3>اسحب الصور وأفلتها هنا أو انقر لاختيارها</h3>
+            <p>يدعم رفع عدة صور دفعة واحدة بصيغ JPG, JPEG, PNG, WEBP وحفظها تلقائياً</p>
+          </div>
+        </div>
+        <span class="btn-secondary" style="pointer-events: none;">اختيار ملفات</span>
+      </div>
+
+      <!-- شبكة الصور -->
+      <section id="galleryContainer">
+        <div class="photo-grid" id="photoGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       عارض الصور المكبر (Lightbox & Fullscreen)
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-header">
+      <div class="lightbox-info">
+        <div class="lightbox-title" id="lbTitle">اسم الصورة</div>
+        <div class="lightbox-sub" id="lbMeta">التاريخ • الألبوم</div>
+      </div>
+
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lbZoomOut" title="تصغير (-)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <span class="zoom-badge" id="lbZoomLevel">100%</span>
+
+        <button class="lb-btn" id="lbZoomIn" title="تكبير (+)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <button class="lb-btn" id="lbZoomReset" title="إعادة ضبط الحجم (0)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+
+        <button class="lb-btn" id="lbFullscreen" title="وضع ملء الشاشة (F)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+
+        <button class="lb-btn close-btn" id="lbClose" title="إغلاق (Esc)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lbStage">
+      <button class="lb-nav-btn prev" id="lbPrev" title="الصورة السابقة (السهم الأيمن)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <img id="lbImage" class="lightbox-image" src="" alt="" draggable="false" />
+
+      <button class="lb-nav-btn next" id="lbNext" title="الصورة التالية (السهم الأيسر)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-footer" id="lbCounter">
+      1 / 1 — استخدم الأسهم للتنقل وعجلة الفأرة للتكبير
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       النوافذ المنبثقة (إنشاء/تعديل ألبوم، تعديل صورة، تأكيد الحذف)
+       ======================================================================== -->
+  <!-- نافذة إنشاء أو إعادة تسمية ألبوم -->
+  <div class="modal-backdrop" id="albumModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="albumModalTitle">إنشاء ألبوم جديد</h3>
+        <button class="album-mini-btn" data-close-modal="albumModal">✕</button>
+      </div>
+      <form id="albumForm">
+        <input type="hidden" id="albumEditId" />
+        <div class="form-group">
+          <label class="form-label" for="albumNameInput">اسم الألبوم</label>
+          <input type="text" id="albumNameInput" class="form-control" placeholder="مثال: رحلة الصيف، ذكريات العائلة..." required maxlength="40" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="albumModal">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ الألبوم</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل اسم الصورة ونقلها بين الألبومات -->
+  <div class="modal-backdrop" id="photoEditModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>تعديل بيانات الصورة</h3>
+        <button class="album-mini-btn" data-close-modal="photoEditModal">✕</button>
+      </div>
+      <form id="photoEditForm">
+        <input type="hidden" id="photoEditId" />
+        <div class="form-group">
+          <label class="form-label" for="photoNameInput">اسم الصورة</label>
+          <input type="text" id="photoNameInput" class="form-control" required maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="photoAlbumSelect">الألبوم</label>
+          <select id="photoAlbumSelect" class="form-control">
+            <!-- يتم تعبئتها بالألبومات المتاحة -->
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="photoEditModal">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الحذف المخصصة (بديل احترافي لـ confirm) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmTitle">تأكيد الحذف</h3>
+        <button class="album-mini-btn" data-close-modal="confirmModal">✕</button>
+      </div>
+      <p id="confirmMessage" style="color: var(--text-secondary); font-size: 0.95rem;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirmModal">تراجع</button>
+        <button type="button" class="btn-danger" id="confirmProceedBtn">نعم، حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات المنبثقة -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       المنطق البرمجي للتطبيق (IndexedDB + إدارة الحالة + العارض)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. طبقة قاعدة البيانات المحلية IndexedDB (لحفظ الصور والألبومات بشكل دائم)
+         ---------------------------------------------------------------------- */
+      const DB_NAME = 'MyPhotoAlbumProDB';
+      const DB_VERSION = 1;
+      let db = null;
+
+      function initDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+          request.onupgradeneeded = (event) => {
+            const database = event.target.result;
+            // مخزن الألبومات
+            if (!database.objectStoreNames.contains('albums')) {
+              database.createObjectStore('albums', { keyPath: 'id' });
+            }
+            // مخزن الصور (يخزن بيانات الصورة Blob والبيانات الوصفية)
+            if (!database.objectStoreNames.contains('photos')) {
+              const photoStore = database.createObjectStore('photos', { keyPath: 'id' });
+              photoStore.createIndex('albumId', 'albumId', { unique: false });
+              photoStore.createIndex('createdAt', 'createdAt', { unique: false });
+            }
+          };
+
+          request.onsuccess = (event) => {
+            db = event.target.result;
+            resolve(db);
+          };
+
+          request.onerror = (event) => {
+            reject(event.target.error);
+          };
+        });
+      }
+
+      // دوال مساعدة للتعامل مع مخازن IndexedDB
+      const dbHelper = {
+        getAll(storeName) {
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const store = tx.objectStore(storeName);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        put(storeName, item) {
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.put(item);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        },
+        delete(storeName, key) {
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.delete(key);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. حالة التطبيق (Application State)
+         ---------------------------------------------------------------------- */
+      const state = {
+        albums: [],
+        photos: [],
+        objectUrls: new Map(), // تخزين روابط URL المؤقتة للصور لتجنب تسرب الذاكرة
+        selectedAlbumId: 'all',
+        searchQuery: '',
+        sortBy: 'newest',
+        filteredPhotos: [],
+        lightbox: {
+          isOpen: false,
+          currentIndex: 0,
+          zoom: 1,
+          panX: 0,
+          panY: 0,
+          isDragging: false,
+          startX: 0,
+          startY: 0
+        },
+        pendingConfirmAction: null
+      };
+
+      /* ----------------------------------------------------------------------
+         3. عناصر الواجهة (DOM Elements)
+         ---------------------------------------------------------------------- */
+      const el = {
+        fileInput: document.getElementById('fileInput'),
+        uploadTopBtn: document.getElementById('uploadTopBtn'),
+        newAlbumTopBtn: document.getElementById('newAlbumTopBtn'),
+        sidebarAddAlbumBtn: document.getElementById('sidebarAddAlbumBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+        sidebar: document.getElementById('sidebar'),
+        sidebarOverlay: document.getElementById('sidebarOverlay'),
+        allPhotosItem: document.getElementById('allPhotosItem'),
+        totalPhotosBadge: document.getElementById('totalPhotosBadge'),
+        customAlbumsList: document.getElementById('customAlbumsList'),
+        storageStatsText: document.getElementById('storageStatsText'),
+        currentViewTitle: document.getElementById('currentViewTitle'),
+        filteredCountBadge: document.getElementById('filteredCountBadge'),
+        searchInput: document.getElementById('searchInput'),
+        sortSelect: document.getElementById('sortSelect'),
+        dropZone: document.getElementById('dropZone'),
+        galleryContainer: document.getElementById('galleryContainer'),
+        // Lightbox
+        lightbox: document.getElementById('lightbox'),
+        lbStage: document.getElementById('lbStage'),
+        lbImage: document.getElementById('lbImage'),
+        lbTitle: document.getElementById('lbTitle'),
+        lbMeta: document.getElementById('lbMeta'),
+        lbCounter: document.getElementById('lbCounter'),
+        lbZoomLevel: document.getElementById('lbZoomLevel'),
+        lbZoomIn: document.getElementById('lbZoomIn'),
+        lbZoomOut: document.getElementById('lbZoomOut'),
+        lbZoomReset: document.getElementById('lbZoomReset'),
+        lbFullscreen: document.getElementById('lbFullscreen'),
+        lbClose: document.getElementById('lbClose'),
+        lbPrev: document.getElementById('lbPrev'),
+        lbNext: document.getElementById('lbNext'),
+        // Modals
+        albumModal: document.getElementById('albumModal'),
+        albumModalTitle: document.getElementById('albumModalTitle'),
+        albumForm: document.getElementById('albumForm'),
+        albumEditId: document.getElementById('albumEditId'),
+        albumNameInput: document.getElementById('albumNameInput'),
+        photoEditModal: document.getElementById('photoEditModal'),
+        photoEditForm: document.getElementById('photoEditForm'),
+        photoEditId: document.getElementById('photoEditId'),
+        photoNameInput: document.getElementById('photoNameInput'),
+        photoAlbumSelect: document.getElementById('photoAlbumSelect'),
+        confirmModal: document.getElementById('confirmModal'),
+        confirmTitle: document.getElementById('confirmTitle'),
+        confirmMessage: document.getElementById('confirmMessage'),
+        confirmProceedBtn: document.getElementById('confirmProceedBtn'),
+        toastContainer: document.getElementById('toastContainer')
+      };
+
+      /* ----------------------------------------------------------------------
+         4. أدوات مساعدة (تنسيق التاريخ، الحجم، الإشعارات، المظهر)
+         ---------------------------------------------------------------------- */
+      function generateId(prefix = 'id') {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+      }
+
+      function formatDate(timestamp) {
+        return new Intl.DateTimeFormat('ar-EG', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        }).format(new Date(timestamp));
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes === 0) return '0 بايت';
+        const k = 1024;
+        const sizes = ['بايت', 'ك.ب', 'م.ب', 'ج.ب'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+      }
+
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(-20px)';
+          setTimeout(() => toast.remove(), 250);
+        }, 3200);
+      }
+
+      // إدارة الوضع الليلي والنهاري
+      function initTheme() {
+        const savedTheme = localStorage.getItem('album_theme') || 'light';
+        applyTheme(savedTheme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('album_theme', theme);
+        el.themeToggleBtn.innerHTML = theme === 'dark'
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      }
+
+      function getPhotoUrl(photo) {
+        if (!state.objectUrls.has(photo.id)) {
+          const url = URL.createObjectURL(photo.blob);
+          state.objectUrls.set(photo.id, url);
+        }
+        return state.objectUrls.get(photo.id);
+      }
+
+      function revokePhotoUrl(photoId) {
+        if (state.objectUrls.has(photoId)) {
+          URL.revokeObjectURL(state.objectUrls.get(photoId));
+          state.objectUrls.delete(photoId);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. تحميل البيانات وتحديث الواجهة (Render Pipeline)
+         ---------------------------------------------------------------------- */
+      async function loadAllData() {
+        const [albums, photos] = await Promise.all([
+          dbHelper.getAll('albums'),
+          dbHelper.getAll('photos')
+        ]);
+        state.albums = albums.sort((a, b) => a.createdAt - b.createdAt);
+        state.photos = photos;
+        renderApp();
+      }
+
+      function renderApp() {
+        renderSidebar();
+        renderGallery();
+        updateStorageStats();
+      }
+
+      function updateStorageStats() {
+        const totalBytes = state.photos.reduce((acc, p) => acc + (p.size || 0), 0);
+        el.storageStatsText.textContent = `${state.photos.length} صورة • ${state.albums.length} ألبوم (${formatBytes(totalBytes)})`;
+      }
+
+      function renderSidebar() {
+        el.totalPhotosBadge.textContent = state.photos.length;
+        el.allPhotosItem.classList.toggle('active', state.selectedAlbumId === 'all');
+
+        el.customAlbumsList.innerHTML = '';
+
+        if (state.albums.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.style.cssText = 'padding: 10px 12px; font-size: 0.84rem; color: var(--text-muted); text-align: center;';
+          emptyLi.textContent = 'لا توجد ألبومات مخصصة بعد';
+          el.customAlbumsList.appendChild(emptyLi);
+          return;
+        }
+
+        state.albums.forEach(album => {
+          const count = state.photos.filter(p => p.albumId === album.id).length;
+          const li = document.createElement('li');
+          li.className = `album-item ${state.selectedAlbumId === album.id ? 'active' : ''}`;
+
+          li.innerHTML = `
+            <div class="album-item-info">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="album-name-text" title="${escapeHtml(album.name)}">${escapeHtml(album.name)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div class="album-actions">
+                <button class="album-mini-btn edit-album" title="تغيير اسم الألبوم">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button class="album-mini-btn delete delete-album" title="حذف الألبوم">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+              <span class="album-badge">${count}</span>
+            </div>
+          `;
+
+          // اختيار الألبوم
+          li.addEventListener('click', (e) => {
+            if (e.target.closest('.album-actions')) return;
+            selectAlbum(album.id);
+            closeMobileSidebar();
+          });
+
+          // تعديل اسم الألبوم
+          li.querySelector('.edit-album').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openAlbumModal(album);
+          });
+
+          // حذف الألبوم
+          li.querySelector('.delete-album').addEventListener('click', (e) => {
+            e.stopPropagation();
+            confirmDeleteAlbum(album);
+          });
+
+          el.customAlbumsList.appendChild(li);
+        });
+      }
+
+      function getFilteredAndSortedPhotos() {
+        let list = [...state.photos];
+
+        // 1. التصفية حسب الألبوم
+        if (state.selectedAlbumId !== 'all') {
+          list = list.filter(p => p.albumId === state.selectedAlbumId);
+        }
+
+        // 2. التصفية حسب البحث بالاسم
+        const q = state.searchQuery.trim().toLowerCase();
+        if (q) {
+          list = list.filter(p => p.name.toLowerCase().includes(q));
+        }
+
+        // 3. الترتيب
+        list.sort((a, b) => {
+          switch (state.sortBy) {
+            case 'oldest':
+              return a.createdAt - b.createdAt;
+            case 'name-asc':
+              return a.name.localeCompare(b.name, 'ar');
+            case 'name-desc':
+              return b.name.localeCompare(a.name, 'ar');
+            case 'newest':
+            default:
+              return b.createdAt - a.createdAt;
+          }
+        });
+
+        return list;
+      }
+
+      function renderGallery() {
+        // تحديث عنوان العرض الحالي
+        if (state.selectedAlbumId === 'all') {
+          el.currentViewTitle.textContent = 'جميع الصور';
+        } else {
+          const currentAlbum = state.albums.find(a => a.id === state.selectedAlbumId);
+          el.currentViewTitle.textContent = currentAlbum ? currentAlbum.name : 'جميع الصور';
+        }
+
+        const photos = getFilteredAndSortedPhotos();
+        state.filteredPhotos = photos;
+        el.filteredCountBadge.textContent = `${photos.length} صورة`;
+
+        // في حال عدم وجود صور مطابقة
+        if (photos.length === 0) {
+          const isSearching = state.searchQuery.trim().length > 0;
+          el.galleryContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-illustration">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <h3>${isSearching ? 'لا توجد صور مطابقة لبحثك' : 'هذا الألبوم فارغ حالياً'}</h3>
+              <p>${isSearching
+                ? 'جرّب البحث بكلمة أخرى أو امسح نص البحث لعرض جميع الصور.'
+                : 'ابدأ بإضافة صورك المفضلة من جهازك وسيتم حفظها وتنظيمها هنا بشكل دائم.'}</p>
+              ${!isSearching ? `
+                <button class="btn-primary" id="emptyUploadBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>رفع صور الآن</span>
+                </button>
+              ` : ''}
+            </div>
+          `;
+          const emptyBtn = document.getElementById('emptyUploadBtn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', () => el.fileInput.click());
+          }
+          return;
+        }
+
+        // بناء شبكة الصور
+        const grid = document.createElement('div');
+        grid.className = 'photo-grid';
+
+        photos.forEach((photo, index) => {
+          const album = state.albums.find(a => a.id === photo.albumId);
+          const albumLabel = album ? album.name : 'بدون ألبوم';
+          const imgUrl = getPhotoUrl(photo);
+
+          const card = document.createElement('article');
+          card.className = 'photo-card';
+          card.style.animationDelay = `${Math.min(index * 0.03, 0.35)}s`;
+
+          card.innerHTML = `
+            <div class="photo-thumb-wrap" title="انقر لعرض الصورة بحجم كبير">
+              <img src="${imgUrl}" alt="${escapeHtml(photo.name)}" loading="lazy" />
+              <div class="photo-hover-overlay">
+                <span class="album-chip">${escapeHtml(albumLabel)}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="photo-card-body">
+              <div class="photo-meta">
+                <div class="photo-title" title="${escapeHtml(photo.name)}">${escapeHtml(photo.name)}</div>
+                <div class="photo-date">${formatDate(photo.createdAt)}</div>
+              </div>
+              <div class="photo-card-actions">
+                <button class="card-action-btn edit-photo-btn" title="تعديل الاسم أو الألبوم">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+                <button class="card-action-btn delete delete-photo-btn" title="حذف الصورة">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+
+          // فتح العارض المكبر عند النقر على الصورة
+          card.querySelector('.photo-thumb-wrap').addEventListener('click', () => {
+            openLightbox(index);
+          });
+
+          // تعديل بيانات الصورة
+          card.querySelector('.edit-photo-btn').addEventListener('click', () => {
+            openPhotoEditModal(photo);
+          });
+
+          // حذف الصورة
+          card.querySelector('.delete-photo-btn').addEventListener('click', () => {
+            confirmDeletePhoto(photo);
+          });
+
+          grid.appendChild(card);
+        });
+
+        el.galleryContainer.innerHTML = '';
+        el.galleryContainer.appendChild(grid);
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. إضافة الصور ومعالجة الصيغ المدعومة
+         ---------------------------------------------------------------------- */
+      const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+      async function handleFilesUpload(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        let addedCount = 0;
+        let rejectedCount = 0;
+        const targetAlbumId = state.selectedAlbumId === 'all' ? null : state.selectedAlbumId;
+
+        for (const file of files) {
+          if (!ALLOWED_TYPES.includes(file.type.toLowerCase())) {
+            rejectedCount++;
+            continue;
+          }
+
+          // استخراج الاسم بدون الامتداد كاسم افتراضي أنيق
+          const cleanName = file.name.replace(/\.[^/.]+$/, '') || 'صورة بدون اسم';
+
+          const photoRecord = {
+            id: generateId('photo'),
+            name: cleanName,
+            albumId: targetAlbumId,
+            blob: file,
+            size: file.size,
+            type: file.type,
+            createdAt: Date.now() + addedCount // ضمان ترتيب متسلسل عند الرفع المتعدد
+          };
+
+          await dbHelper.put('photos', photoRecord);
+          state.photos.push(photoRecord);
+          addedCount++;
+        }
+
+        if (addedCount > 0) {
+          renderApp();
+          showToast(
+            addedCount === 1
+              ? 'تمت إضافة الصورة وحفظها بنجاح'
+              : `تمت إضافة ${addedCount} صور وحفظها بنجاح`,
+            'success'
+          );
+        }
+
+        if (rejectedCount > 0) {
+          showToast(`تم تجاهل ${rejectedCount} ملف غير مدعوم (يُسمح بـ JPG, PNG, WEBP فقط)`, 'error');
+        }
+
+        el.fileInput.value = '';
+      }
+
+      /* ----------------------------------------------------------------------
+         7. إدارة الألبومات وتعديل الصور والحذف
+         ---------------------------------------------------------------------- */
+      function selectAlbum(albumId) {
+        state.selectedAlbumId = albumId;
+        renderApp();
+      }
+
+      function openModal(modalEl) {
+        modalEl.classList.add('open');
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.remove('open');
+      }
+
+      function openAlbumModal(album = null) {
+        if (album) {
+          el.albumModalTitle.textContent = 'تعديل اسم الألبوم';
+          el.albumEditId.value = album.id;
+          el.albumNameInput.value = album.name;
+        } else {
+          el.albumModalTitle.textContent = 'إنشاء ألبوم جديد';
+          el.albumEditId.value = '';
+          el.albumNameInput.value = '';
+        }
+        openModal(el.albumModal);
+        setTimeout(() => el.albumNameInput.focus(), 80);
+      }
+
+      async function saveAlbumForm(e) {
+        e.preventDefault();
+        const name = el.albumNameInput.value.trim();
+        if (!name) return;
+
+        const editId = el.albumEditId.value;
+        if (editId) {
+          const existing = state.albums.find(a => a.id === editId);
+          if (existing) {
+            existing.name = name;
+            await dbHelper.put('albums', existing);
+            showToast('تم تحديث اسم الألبوم', 'success');
+          }
+        } else {
+          const newAlbum = {
+            id: generateId('album'),
+            name,
+            createdAt: Date.now()
+          };
+          await dbHelper.put('albums', newAlbum);
+          state.albums.push(newAlbum);
+          state.selectedAlbumId = newAlbum.id;
+          showToast(`تم إنشاء ألبوم "${name}"`, 'success');
+        }
+
+        closeModal(el.albumModal);
+        renderApp();
+      }
+
+      function openPhotoEditModal(photo) {
+        el.photoEditId.value = photo.id;
+        el.photoNameInput.value = photo.name;
+
+        // تعبئة قائمة الألبومات
+        el.photoAlbumSelect.innerHTML = `<option value="">بدون ألبوم (عام)</option>`;
+        state.albums.forEach(album => {
+          const opt = document.createElement('option');
+          opt.value = album.id;
+          opt.textContent = album.name;
+          if (photo.albumId === album.id) opt.selected = true;
+          el.photoAlbumSelect.appendChild(opt);
+        });
+
+        openModal(el.photoEditModal);
+        setTimeout(() => el.photoNameInput.focus(), 80);
+      }
+
+      async function savePhotoEditForm(e) {
+        e.preventDefault();
+        const photoId = el.photoEditId.value;
+        const newName = el.photoNameInput.value.trim();
+        const newAlbumId = el.photoAlbumSelect.value || null;
+
+        if (!newName) return;
+
+        const photo = state.photos.find(p => p.id === photoId);
+        if (photo) {
+          photo.name = newName;
+          photo.albumId = newAlbumId;
+          await dbHelper.put('photos', photo);
+          showToast('تم حفظ تعديلات الصورة', 'success');
+          renderApp();
+        }
+        closeModal(el.photoEditModal);
+      }
+
+      function openConfirmDialog(title, message, onConfirm) {
+        el.confirmTitle.textContent = title;
+        el.confirmMessage.textContent = message;
+        state.pendingConfirmAction = onConfirm;
+        openModal(el.confirmModal);
+      }
+
+      function confirmDeletePhoto(photo) {
+        openConfirmDialog(
+          'حذف الصورة',
+          `هل أنت متأكد من حذف الصورة "${photo.name}" نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`,
+          async () => {
+            await dbHelper.delete('photos', photo.id);
+            revokePhotoUrl(photo.id);
+            state.photos = state.photos.filter(p => p.id !== photo.id);
+            renderApp();
+            showToast('تم حذف الصورة', 'info');
+          }
+        );
+      }
+
+      function confirmDeleteAlbum(album) {
+        openConfirmDialog(
+          'حذف الألبوم',
+          `هل تريد حذف ألبوم "${album.name}"؟ ستبقى الصور الموجودة بداخله محفوظة في قسم "جميع الصور".`,
+          async () => {
+            await dbHelper.delete('albums', album.id);
+            // فك ارتباط الصور بالألبوم المحذوف دون حذف الصور نفسها
+            const affectedPhotos = state.photos.filter(p => p.albumId === album.id);
+            for (const p of affectedPhotos) {
+              p.albumId = null;
+              await dbHelper.put('photos', p);
+            }
+            state.albums = state.albums.filter(a => a.id !== album.id);
+            if (state.selectedAlbumId === album.id) {
+              state.selectedAlbumId = 'all';
+            }
+            renderApp();
+            showToast('تم حذف الألبوم ونقل صوره إلى المعرض العام', 'info');
+          }
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         8. عارض الصور المكبر (Lightbox: التنقل، التكبير/التصغير، السحب، ملء الشاشة)
+         ---------------------------------------------------------------------- */
+      function openLightbox(index) {
+        if (state.filteredPhotos.length === 0) return;
+        state.lightbox.isOpen = true;
+        state.lightbox.currentIndex = index;
+        resetZoomAndPan();
+        updateLightboxContent();
+        el.lightbox.classList.add('open');
+        el.lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        state.lightbox.isOpen = false;
+        el.lightbox.classList.remove('open');
+        el.lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function updateLightboxContent() {
+        const list = state.filteredPhotos;
+        const idx = state.lightbox.currentIndex;
+        const photo = list[idx];
+        if (!photo) return;
+
+        const album = state.albums.find(a => a.id === photo.albumId);
+        const albumName = album ? album.name : 'بدون ألبوم';
+
+        el.lbImage.style.opacity = '0.35';
+        setTimeout(() => {
+          el.lbImage.src = getPhotoUrl(photo);
+          el.lbImage.alt = photo.name;
+          el.lbImage.style.opacity = '1';
+        }, 70);
+
+        el.lbTitle.textContent = photo.name;
+        el.lbMeta.textContent = `${formatDate(photo.createdAt)} • ${albumName} • ${formatBytes(photo.size)}`;
+        el.lbCounter.textContent = `${idx + 1} من ${list.length} — استخدم الأسهم للتنقل وعجلة الفأرة للتكبير`;
+
+        const hasMultiple = list.length > 1;
+        el.lbPrev.style.display = hasMultiple ? 'inline-flex' : 'none';
+        el.lbNext.style.display = hasMultiple ? 'inline-flex' : 'none';
+      }
+
+      function navigateLightbox(step) {
+        const total = state.filteredPhotos.length;
+        if (total <= 1) return;
+        state.lightbox.currentIndex = (state.lightbox.currentIndex + step + total) % total;
+        resetZoomAndPan();
+        updateLightboxContent();
+      }
+
+      function applyImageTransform() {
+        const { zoom, panX, panY } = state.lightbox;
+        el.lbImage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+        el.lbZoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      function changeZoom(delta) {
+        const nextZoom = Math.min(4, Math.max(0.5, +(state.lightbox.zoom + delta).toFixed(2)));
+        state.lightbox.zoom = nextZoom;
+        if (nextZoom <= 1) {
+          state.lightbox.panX = 0;
+          state.lightbox.panY = 0;
+        }
+        applyImageTransform();
+      }
+
+      function resetZoomAndPan() {
+        state.lightbox.zoom = 1;
+        state.lightbox.panX = 0;
+        state.lightbox.panY = 0;
+        applyImageTransform();
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          el.lightbox.requestFullscreen().catch(() => {
+            showToast('المتصفح لا يدعم وضع ملء الشاشة التلقائي هنا', 'info');
+          });
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         9. القائمة الجانبية للهواتف (Mobile Drawer)
+         ---------------------------------------------------------------------- */
+      function openMobileSidebar() {
+        el.sidebar.classList.add('open');
+        el.sidebarOverlay.classList.add('open');
+      }
+
+      function closeMobileSidebar() {
+        el.sidebar.classList.remove('open');
+        el.sidebarOverlay.classList.remove('open');
+      }
+
+      /* ----------------------------------------------------------------------
+         10. ربط الأحداث (Event Listeners)
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        // تبديل المظهر
+        el.themeToggleBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // القائمة الجانبية في الجوال
+        el.mobileMenuBtn.addEventListener('click', openMobileSidebar);
+        el.sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+        // أزرار رفع الصور
+        el.uploadTopBtn.addEventListener('click', () => el.fileInput.click());
+        el.dropZone.addEventListener('click', () => el.fileInput.click());
+        el.dropZone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.fileInput.click();
+          }
+        });
+        el.fileInput.addEventListener('change', (e) => handleFilesUpload(e.target.files));
+
+        // السحب والإفلات على منطقة الرفع وعلى كامل الصفحة
+        ['dragenter', 'dragover'].forEach(evtName => {
+          el.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            el.dropZone.classList.add('drag-over');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach(evtName => {
+          el.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            el.dropZone.classList.remove('drag-over');
+          });
+        });
+
+        el.dropZone.addEventListener('drop', (e) => {
+          if (e.dataTransfer?.files) {
+            handleFilesUpload(e.dataTransfer.files);
+          }
+        });
+
+        // السماح بإفلات الصور في أي مكان بالصفحة
+        window.addEventListener('dragover', (e) => e.preventDefault());
+        window.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (e.target !== el.dropZone && !el.dropZone.contains(e.target) && e.dataTransfer?.files?.length) {
+            handleFilesUpload(e.dataTransfer.files);
+          }
+        });
+
+        // أزرار الألبومات
+        el.allPhotosItem.addEventListener('click', () => {
+          selectAlbum('all');
+          closeMobileSidebar();
+        });
+        el.newAlbumTopBtn.addEventListener('click', () => openAlbumModal());
+        el.sidebarAddAlbumBtn.addEventListener('click', () => openAlbumModal());
+        el.albumForm.addEventListener('submit', saveAlbumForm);
+
+        // نموذج تعديل الصورة
+        el.photoEditForm.addEventListener('submit', savePhotoEditForm);
+
+        // تأكيد الحذف
+        el.confirmProceedBtn.addEventListener('click', async () => {
+          if (typeof state.pendingConfirmAction === 'function') {
+            await state.pendingConfirmAction();
+            state.pendingConfirmAction = null;
+          }
+          closeModal(el.confirmModal);
+        });
+
+        // إغلاق النوافذ المنبثقة
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const modalId = btn.getAttribute('data-close-modal');
+            closeModal(document.getElementById(modalId));
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop);
+          });
+        });
+
+        // البحث والترتيب الفوري
+        el.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderGallery();
+        });
+
+        el.sortSelect.addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderGallery();
+        });
+
+        // أحداث عارض الصور المكبر (Lightbox)
+        el.lbClose.addEventListener('click', closeLightbox);
+        // في الواجهة العربية RTL: السهم الأيمن يذهب للسابق (-1) والأيسر للتالي (+1)
+        el.lbPrev.addEventListener('click', () => navigateLightbox(-1));
+        el.lbNext.addEventListener('click', () => navigateLightbox(1));
+        el.lbZoomIn.addEventListener('click', () => changeZoom(0.25));
+        el.lbZoomOut.addEventListener('click', () => changeZoom(-0.25));
+        el.lbZoomReset.addEventListener('click', resetZoomAndPan);
+        el.lbFullscreen.addEventListener('click', toggleFullscreen);
+
+        // التكبير بعجلة الفأرة داخل العارض
+        el.lbStage.addEventListener('wheel', (e) => {
+          if (!state.lightbox.isOpen) return;
+          e.preventDefault();
+          changeZoom(e.deltaY < 0 ? 0.2 : -0.2);
+        }, { passive: false });
+
+        // تحريك الصورة بالماوس عند تكبيرها
+        el.lbImage.addEventListener('mousedown', (e) => {
+          if (state.lightbox.zoom <= 1) return;
+          state.lightbox.isDragging = true;
+          state.lightbox.startX = e.clientX - state.lightbox.panX;
+          state.lightbox.startY = e.clientY - state.lightbox.panY;
+          el.lbImage.classList.add('dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!state.lightbox.isDragging) return;
+          state.lightbox.panX = e.clientX - state.lightbox.startX;
+          state.lightbox.panY = e.clientY - state.lightbox.startY;
+          applyImageTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (state.lightbox.isDragging) {
+            state.lightbox.isDragging = false;
+            el.lbImage.classList.remove('dragging');
+          }
+        });
+
+        // اختصارات لوحة المفاتيح داخل العارض
+        window.addEventListener('keydown', (e) => {
+          if (!state.lightbox.isOpen) return;
+          switch (e.key) {
+            case 'Escape':
+              closeLightbox();
+              break;
+            case 'ArrowRight':
+              navigateLightbox(-1);
+              break;
+            case 'ArrowLeft':
+              navigateLightbox(1);
+              break;
+            case '+':
+            case '=':
+              changeZoom(0.25);
+              break;
+            case '-':
+              changeZoom(-0.25);
+              break;
+            case '0':
+              resetZoomAndPan();
+              break;
+            case 'f':
+            case 'F':
+            case 'ب':
+              toggleFullscreen();
+              break;
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. نقطة انطلاق التطبيق
+         ---------------------------------------------------------------------- */
+      async function bootstrap() {
+        initTheme();
+        bindEvents();
+        try {
+          await initDatabase();
+          await loadAllData();
+        } catch (err) {
+          console.error('IndexedDB Error:', err);
+          showToast('حدث خطأ أثناء تهيئة قاعدة البيانات المحلية', 'error');
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', bootstrap);
+    })();
+  </script>
+</body>
+</html>
